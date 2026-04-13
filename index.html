@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Juishyy SMP</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Clean Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- MATRIX BACKGROUND -->
+<canvas id="matrix"></canvas>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+    <span>Juishyy SMP</span>
+  </div>
+
+  <div class="burger" onclick="toggleMenu()">☰</div>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU -->
+<div id="menu" class="menu">
+  <div class="menu-header">
+    <button onclick="closeMenu()">← Back</button>
+  </div>
+
+  <a href="#" onclick="showSection('home')">Home</a>
+  <a href="#" onclick="showSection('about')">About</a>
+  <a href="#" onclick="showSection('rules')">Rules</a>
+  <a href="#" onclick="showSection('groupchat')">Group Chat</a>
+  <a href="#" onclick="showSection('origins')">Origins Wiki</a>
+  <a href="#" onclick="copyIP()">Copy IP</a>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <h1>Server Status</h1>
+
+    <div class="card">
+      <h2>Status: <span id="status">Checking...</span></h2>
+    </div>
+
+    <div class="card">
+      <h3>👥 Players</h3>
+      <p id="players">0 / 0</p>
+      <button onclick="copyIP()">Copy Server IP</button>
+    </div>
+
+    <div class="card">
+      <h3>📜 Console</h3>
+      <div id="console" class="console"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section">
+    <h2>Juishy Team</h2>
+
+    <div class="team">
+      <div class="member">
+        <div class="avatar">J</div>
+        <h3>Jeat07</h3>
+        <p>Founder</p>
+      </div>
+
+      <div class="member">
+        <div class="avatar">V</div>
+        <h3>Viruslmao</h3>
+        <p>Developer</p>
+      </div>
+
+      <div class="member">
+        <div class="avatar">D</div>
+        <h3>_Danex</h3>
+        <p>Helper</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div id="rules" class="section">
+    <h2>Rules</h2>
+    <div class="card">
+      <p>No hacking</p>
+      <p>No griefing</p>
+      <p>Respect players</p>
+    </div>
+  </div>
+
+  <!-- GROUP CHAT -->
+  <div id="groupchat" class="section">
+    <h2>Group Chat - JuishySMP</h2>
+
+    <div class="card">
+      <p><b>Step One:</b></p>
+      <p>Add these accounts:</p>
+
+      <p>
+        <a href="https://www.facebook.com/VirusLmao" target="_blank">
+          VirusLmao
+        </a>
+      </p>
+
+      <p>
+        <a href="https://www.facebook.com/jeat.john.t.balasote.2025" target="_blank">
+          Jeat John
+        </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <p><b>Step Two:</b></p>
+      <p>Send a message saying <b>"join"</b></p>
+    </div>
+
+    <div class="card">
+      <p><b>Step Three:</b></p>
+      <p>Wait for the response and enjoy &lt;//3</p>
+    </div>
+  </div>
+
+  <!-- ORIGINS WIKI -->
+  <div id="origins" class="section">
+    <h2>Origins Wiki - JuishySMP</h2>
+
+    <div class="card">
+      <h3>💣 Creeper</h3>
+      <ul>
+        <li>Other creepers do not attack you</li>
+        <li>Double tap sneak to explode (costs health)</li>
+        <li>Weakness & nausea near cats</li>
+        <li>Cannot use a shield</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧟 Zombie</h3>
+      <ul>
+        <li>Night vision on land</li>
+        <li>Undead mobs ignore you</li>
+        <li>Burn in daylight</li>
+        <li>Slower & lose hunger faster</li>
+        <li>Only eat meat</li>
+        <li>Villagers fear you</li>
+        <li>Can zombify villagers</li>
+        <li>Can transform into Husk or Drowned</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏜️ Husk</h3>
+      <ul>
+        <li>Desert evolution of Zombie</li>
+        <li>Transform back in water</li>
+        <li>Slower (worse in cold biomes)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🌊 Drowned</h3>
+      <ul>
+        <li>Water evolution of Zombie</li>
+        <li>Special trident ability</li>
+        <li>Breath & swim faster underwater</li>
+        <li>Slower on land</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏹 Skeleton</h3>
+      <ul>
+        <li>Infinite arrows</li>
+        <li>Perfect aim</li>
+        <li>Burn in daylight</li>
+        <li>Can become Stray</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>❄️ Stray</h3>
+      <ul>
+        <li>Cold version of Skeleton</li>
+        <li>Slowness arrows</li>
+        <li>Weak to fire</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>👁️ Warden</h3>
+      <ul>
+        <li>Sense entities</li>
+        <li>Double damage</li>
+        <li>Sonic boom ability</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>☠️ Wither</h3>
+      <ul>
+        <li>Wither effect on hit</li>
+        <li>Immune to fire</li>
+        <li>Nether spawn</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🐷 Piglin</h3>
+      <ul>
+        <li>Gold gear buffed</li>
+        <li>Better bartering</li>
+        <li>Nether spawn</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Zombified Piglin</h3>
+      <ul>
+        <li>Fire immune</li>
+        <li>Allies help you</li>
+        <li>Stronger gold weapons</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
